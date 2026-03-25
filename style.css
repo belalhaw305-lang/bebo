@@ -1,0 +1,223 @@
+/* ===== Body ===== */
+body {
+  margin: 0;
+  font-family: 'Poppins', sans-serif;
+  background: radial-gradient(circle at top, #001a33, #000814);
+  color: #e6f2ff;
+  overflow-x: hidden;
+}
+
+/* ===== Animated Background Glow ===== */
+body::before {
+  content: "";
+  position: fixed;
+  width: 500px;
+  height: 500px;
+  background: #4da6ff;
+  filter: blur(200px);
+  opacity: 0.2;
+  top: -100px;
+  left: -100px;
+  animation: moveGlow 10s infinite alternate;
+}
+
+@keyframes moveGlow {
+  0% { transform: translate(0,0); }
+  100% { transform: translate(200px,150px); }
+}
+
+/* ===== Header ===== */
+header {
+  text-align: center;
+  padding: 70px 20px;
+}
+
+header h1 {
+  font-size: 2.5rem;
+  color: #66b2ff;
+  text-shadow: 0 0 25px #66b2ff;
+  animation: glowText 2s infinite alternate;
+}
+
+@keyframes glowText {
+  from { text-shadow: 0 0 10px #66b2ff; }
+  to { text-shadow: 0 0 30px #4da6ff; }
+}
+
+/* ===== Nav ===== */
+nav {
+  display: flex;
+  justify-content: center;
+  gap: 30px;
+  padding: 15px;
+  background: rgba(0,20,40,0.5);
+  backdrop-filter: blur(15px);
+  border-bottom: 1px solid rgba(255,255,255,0.1);
+}
+
+nav a {
+  color: #99ccff;
+  text-decoration: none;
+  font-size: 1rem;
+  position: relative;
+  transition: 0.3s;
+}
+
+nav a:hover {
+  color: white;
+  text-shadow: 0 0 10px #66b2ff;
+}
+
+/* ===== Section ===== */
+section {
+  max-width: 900px;
+  margin: 80px auto;
+  padding: 0 20px;
+}
+
+/* ===== Glass Cards ===== */
+.box, .card {
+  background: rgba(255,255,255,0.05);
+  backdrop-filter: blur(15px);
+  border-radius: 20px;
+  padding: 25px;
+  margin-bottom: 20px;
+  transition: 0.4s;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.6);
+  position: relative;
+  overflow: hidden;
+}
+
+/* ===== Neon Border Effect 🔥 */
+.box::before, .card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 20px;
+  padding: 2px;
+  background: linear-gradient(45deg, #4da6ff, transparent, #4da6ff);
+  -webkit-mask: 
+    linear-gradient(#fff 0 0) content-box, 
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+}
+
+.box:hover, .card:hover {
+  transform: translateY(-10px) scale(1.03);
+}
+
+/* ===== Skills ===== */
+.progress {
+  height: 12px;
+  background: #001f3f;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.progress-bar {
+  height: 100%;
+  background: linear-gradient(90deg, #4da6ff, #80ccff);
+  width: 0;
+  animation: load 2s forwards;
+  box-shadow: 0 0 15px #4da6ff;
+}
+
+@keyframes load {
+  from { width: 0; }
+  to { width: var(--width); }
+}
+
+/* ===== Grid ===== */
+.portfolio, .services {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 20px;
+}
+
+/* ===== Footer ===== */
+footer {
+  text-align: center;
+  padding: 20px;
+  color: #99ccff;
+  background: rgba(0,20,40,0.6);
+  backdrop-filter: blur(10px);
+}
+
+/* ===== Scroll Animation (fade in) ===== */
+section, .box, .card {
+  opacity: 0;
+  transform: translateY(30px);
+  animation: fadeUp 1s forwards;
+}
+
+@keyframes fadeUp {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+} 
+/* ===== Floating Glows Background ===== */
+body::before, body::after {
+  content: "";
+  position: fixed;
+  width: 400px;
+  height: 400px;
+  border-radius: 50%;
+  filter: blur(200px);
+  opacity: 0.2;
+  pointer-events: none;
+  animation: moveGlow 20s infinite alternate;
+}
+
+body::before {
+  background: radial-gradient(circle, #4da6ff, #66b2ff);
+  top: -150px;
+  left: -150px;
+}
+
+body::after {
+  background: radial-gradient(circle, #ff4da6, #ff66b2);
+  bottom: -150px;
+  right: -150px;
+}
+
+/* ===== Neon Headers ===== */
+h1, h2, h3 {
+  color: #66b2ff;
+  text-shadow:
+    0 0 5px #66b2ff,
+    0 0 10px #4da6ff,
+    0 0 20px #4da6ff,
+    0 0 40px #66b2ff;
+  transition: all 0.3s ease;
+}
+
+h1:hover, h2:hover, h3:hover {
+  text-shadow:
+    0 0 10px #ff66b2,
+    0 0 20px #ff4da6,
+    0 0 30px #ff66b2,
+    0 0 50px #ff4da6;
+}
+
+/* ===== Buttons / Links Glow ===== */
+nav a {
+  color: #66b2ff;
+  text-decoration: none;
+  transition: all 0.3s ease;
+}
+
+nav a:hover {
+  color: #fff;
+  text-shadow: 0 0 10px #ff4da6, 0 0 20px #ff66b2;
+}
+
+/* ===== Animate Glow Floating ===== */
+@keyframes moveGlow {
+  0% { transform: translate(0,0); }
+  25% { transform: translate(100px,50px); }
+  50% { transform: translate(-50px,100px); }
+  75% { transform: translate(50px,-50px); }
+  100% { transform: translate(0,0); }
+}
